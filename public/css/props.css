@@ -224,13 +224,14 @@
   border-radius: 2px;
   background: var(--lift); /* prs-place.css */
 }
-#props .gpb {
+/* by .gpitem too, or its `small` is what lays it out */
+#props .gpitem .gpb {
   display: flex;
   flex-wrap: wrap;
   gap: 3px 4px;
   margin-top: 3px;
 }
-#props .gpb:empty {
+#props .gpitem .gpb:empty {
   display: none;
 }
 #props .bdg {
