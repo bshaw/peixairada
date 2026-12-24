@@ -4,9 +4,10 @@
 // anew, or opened by a reload, it waits for the button (a countdown to a resume was a switch until 2026-10-14). And a
 // claude running outside the board (2026-11-04): the same bar, saying where, its one button Take over, pressed twice; a
 // background session's Attach, one press, the session still running when the drawer closes.
-import { execFileSync, spawn } from 'node:child_process';
+import { spawn } from 'node:child_process';
 import { rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { procStartOf } from '../fixture.mjs';
 
 export const meta = { server: true, fake: true, fixture: 'auto' };
 
@@ -76,11 +77,7 @@ export default async function (ctx) {
   ctx.assert.ok(!(await ctx.peix(`session(${sid(twoPrs.id)})`)).alive, 'and after a reload too');
 
   // ---- a claude outside the board: no Resume, where it runs, and Take over on the bar ----
-  const procOf = pid =>
-    execFileSync('/bin/ps', ['-o', 'lstart=', '-p', String(pid)], {
-      encoding: 'utf8',
-      env: { ...process.env, LC_ALL: 'C', TZ: 'UTC' },
-    }).trim();
+  const procOf = procStartOf;
 
   const other = spawn('sleep', ['120'], { stdio: 'ignore' });
   const procStart = procOf(other.pid);

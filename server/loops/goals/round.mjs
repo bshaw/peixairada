@@ -17,10 +17,11 @@ import {
   writeFileSync,
 } from 'node:fs';
 import { join } from 'node:path';
+import { procStarts } from '../../../lib/platform.mjs';
 import { claudeBin, realBin } from '../../bins.mjs';
 import { PORT, ROOT } from '../../env.mjs';
 import { KEY_FILE, privateDir } from '../../key.mjs';
-import { pidAlive, procStarts } from '../../registry.mjs';
+import { pidAlive } from '../../registry.mjs';
 import { drawerEnv } from '../../terminals/terms.mjs';
 import { callsIn } from '../../transcript/stream.mjs';
 import { LOOPS_DIR, runPids } from '../store.mjs';

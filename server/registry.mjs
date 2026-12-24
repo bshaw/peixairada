@@ -2,7 +2,7 @@
 // doing.
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { execFileSync } from 'node:child_process';
+import { procStarts, squash } from '../lib/platform.mjs';
 import { PROJECTS_DIR, SESSIONS_DIR } from './env.mjs';
 import { carryOffered } from './files.mjs';
 import { ownReader } from './lunch.mjs';
@@ -60,38 +60,6 @@ export function pidAlive(pid) {
   } catch (error) {
     return error.code === 'EPERM';
   }
-}
-
-/** When each of `pids` started, as Claude Code writes an entry's procStart: `ps -o lstart=` with LC_ALL=C and TZ=UTC
- *  (2026-10-14 — in the server's own locale an en_GB Mac read "Wed 14 Oct" against "Wed Oct 14": Take over answered
- *  409 and Done left the claude running). One ps for all of them; a pid gone is not in the map. */
-const PS_ENV = { ...process.env, LC_ALL: 'C', TZ: 'UTC' };
-
-export const squash = text =>
-  String(text || '')
-    .replace(/\s+/g, ' ')
-    .trim();
-
-export function procStarts(pids) {
-  let out;
-
-  try {
-    out = execFileSync('/bin/ps', ['-o', 'pid=', '-o', 'lstart=', '-p', pids.join(',')], {
-      encoding: 'utf8',
-      env: PS_ENV,
-      timeout: 5000,
-    });
-  } catch (error) {
-    out = String(error.stdout || '');
-  } // a pid not there is ps's exit 1, the rest still printed
-
-  return new Map(
-    out
-      .split('\n')
-      .map(line => /^\s*(\d+)\s+(\S.*)$/.exec(line))
-      .filter(Boolean)
-      .map(match => [Number(match[1]), squash(match[2])]),
-  );
 }
 
 /** Whether a registry entry's process still runs (2026-10-14): its pid answers and, when the entry says when it

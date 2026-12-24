@@ -5,10 +5,11 @@
 // fixture, a `sleep` as the live process; the drawer's own /clear is drawer-clear.mjs's.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { execFileSync, spawn } from 'node:child_process';
+import { spawn } from 'node:child_process';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { randomUUID } from 'node:crypto';
+import { procStartOf } from '../lib/platform.mjs';
 import { startTestServer, tmpDir, waitFor } from '../lib/testserver.mjs';
 import { chatLines, slugOf } from '../scripts/fixture.mjs';
 
@@ -82,10 +83,7 @@ test('/clear ticks the chat it left done; a move into another chat does not', { 
 
   const sleeper = spawn('sleep', ['60'], { stdio: 'ignore' });
 
-  const procStart = execFileSync('/bin/ps', ['-o', 'lstart=', '-p', String(sleeper.pid)], {
-    encoding: 'utf8',
-    env: { ...process.env, LC_ALL: 'C', TZ: 'UTC' },
-  }).trim(); // as Claude Code writes it: a start that is not the pid's is a dead claude's (2026-10-14)
+  const procStart = procStartOf(sleeper.pid); // as Claude Code writes it: a start that is not the pid's is a dead claude's (2026-10-14)
 
   const on = id =>
     writeFileSync(

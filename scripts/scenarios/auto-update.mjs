@@ -71,6 +71,7 @@ write({
 });
 
 for (const file of [
+  'lib/platform.mjs',
   'lib/testserver.mjs',
   'lib/page.mjs',
   'scripts/check-page.mjs',
