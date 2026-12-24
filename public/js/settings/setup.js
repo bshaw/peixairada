@@ -260,7 +260,7 @@ async function putConfig(part, anchor) {
     note(
       anchor,
       error.status === 404
-        ? 'The running server predates the setup — scripts/launchd.sh restart'
+        ? 'The running server predates the setup — scripts/service.sh restart'
         : `Not saved: ${error.message}`,
       true,
     );

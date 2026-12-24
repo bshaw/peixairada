@@ -196,7 +196,7 @@ async function api(method, url, body) {
   if (response.status === 404 && data.error === 'not found') {
     throw Object.assign(
       new Error(
-        `the server running is older than this page — ${state.update?.restart ? 'Settings › Updates restarts it' : 'scripts/launchd.sh restart restarts it'}`,
+        `the server running is older than this page — ${state.update?.restart ? 'Settings › Updates restarts it' : 'scripts/service.sh restart restarts it'}`,
       ),
       { status: 404, body: data, old: true },
     );

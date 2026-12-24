@@ -78,7 +78,7 @@ async function welcomeAnswer(roots, create = false) {
       $('#wok').textContent = 'Make it and use it';
     } else {
       $('#werr').textContent =
-        error.status === 404 ? 'The running server predates the setup — scripts/launchd.sh restart' : error.message;
+        error.status === 404 ? 'The running server predates the setup — scripts/service.sh restart' : error.message;
     }
 
     return;

@@ -241,7 +241,7 @@ function updateSay(update) {
       : ' · restart the server to wear it';
 
     more.push(
-      `<code>${inCheckout(update, 'scripts/launchd.sh', 'restart')}</code> restarts it; the chats in drawers stay`,
+      `<code>${inCheckout(update, 'scripts/service.sh', 'restart')}</code> restarts it; the chats in drawers stay`,
     );
   }
 

@@ -65,7 +65,7 @@ async function uploadFiles(files) {
       note(
         $('#shead'),
         response.status === 404
-          ? `Could not save ${file.name || 'the file'}: the running server predates this page and has no route for it — scripts/launchd.sh restart`
+          ? `Could not save ${file.name || 'the file'}: the running server predates this page and has no route for it — scripts/service.sh restart`
           : `Could not save ${file.name || 'the file'}: ${data.error || `HTTP ${response.status}`}`,
         true,
       );
