@@ -142,7 +142,12 @@ export default async function (ctx) {
   const log = ctx.server.env.FAKE_MACOPEN_LOG;
 
   for (let tries = 0; !existsSync(log) && tries < 50; tries++) await ctx.sleep(40);
-  ctx.assert.deepEqual(JSON.parse(readFileSync(log, 'utf8').trim()), ['-a', 'Slack', THREAD], "⌥: Slack's app");
+
+  ctx.assert.deepEqual(
+    JSON.parse(readFileSync(log, 'utf8').trim()),
+    process.platform === 'darwin' ? ['-a', 'Slack', THREAD] : [THREAD],
+    "⌥: Slack's app",
+  );
 
   await click('twelve');
 

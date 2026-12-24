@@ -50,6 +50,8 @@ export default async function (ctx) {
   const went = () =>
     ctx.evaluate(`window.__posts.filter(post => post.type === 'nav' && post.what === 'go').map(post => post.url)`);
 
+  const inApp = url => (process.platform === 'darwin' ? ['-a', 'Slack', url] : [url]); // a Linux names no app
+
   const app = () =>
     existsSync(log)
       ? readFileSync(log, 'utf8')
@@ -89,7 +91,7 @@ export default async function (ctx) {
   await press(0, true);
   await ctx.waitFor(`true`);
   for (let tries = 0; !app().length && tries < 50; tries++) await new Promise(done => setTimeout(done, 40));
-  ctx.assert.deepEqual(app(), [['-a', 'Slack', first]]);
+  ctx.assert.deepEqual(app(), [inApp(first)]);
   ctx.assert.equal((await went()).length, 2);
 
   // which links stay
@@ -111,7 +113,7 @@ export default async function (ctx) {
   ctx.assert.equal(await out('https://acme.slack.com/sso'), true);
   await press(1);
   for (let tries = 0; app().length < 2 && tries < 50; tries++) await new Promise(done => setTimeout(done, 40));
-  ctx.assert.deepEqual(app()[1], ['-a', 'Slack', second]);
+  ctx.assert.deepEqual(app()[1], inApp(second));
   await ctx.cmd('Comma');
   await ctx.evaluate(`document.querySelector('#stSlack').click()`);
   await ctx.settle();
