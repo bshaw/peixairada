@@ -115,7 +115,9 @@ const why = out =>
  *  holders) or its Chrome's profile — read off the run's own log, looked for once the run has exited. A scenario's
  *  cleanup ends them all; one still there is the harness leaking, as three servers did from 2026-10-03 on. */
 const leftovers = out => {
-  const marks = [...out.matchAll(/\(state (\/[^\s,)]+)|chrome profile (\/\S+)/g)].map(match => match[1] || match[2]);
+  const marks = [...out.matchAll(/\(state (\/[^\s,)]+)|(?:chrome|firefox) profile (\/\S+)/g)].map(
+    match => match[1] || match[2],
+  );
 
   if (!marks.length) return [];
   let ps;
@@ -218,7 +220,7 @@ console.log(
     parallel > 1 ? ` (${secs(Date.now() - t0)} of wall, ${parallel} at a time)` : ''
   }${
     skipped.length
-      ? ` · skipped (a Mac's alone, or Chrome's newer headless mode's; each says which): ${skipped.map(result => result.name).join(', ')}`
+      ? ` · skipped (a Mac's alone, or Chrome's; each says which): ${skipped.map(result => result.name).join(', ')}`
       : ''
   }${flaky.length ? ` · flaky (passed on the second run): ${flaky.map(result => result.name).join(', ')}` : ''}${
     bad.length ? ` · failed: ${bad.map(result => result.name).join(', ')}` : ''
