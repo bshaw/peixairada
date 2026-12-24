@@ -133,7 +133,7 @@ const leftovers = out => {
 };
 
 const secs = ms => `${(ms / 1000).toFixed(1)}s`;
-const SKIP = 77; // scenario.mjs's exit for a scenario this Chrome cannot run
+const SKIP = 77; // scenario.mjs's exit for a scenario this Chrome, or this system, cannot run
 const t0 = Date.now();
 
 /** One scenario, again once if it failed: its line said as it goes when one runs at a time, at its end when several do
@@ -218,7 +218,7 @@ console.log(
     parallel > 1 ? ` (${secs(Date.now() - t0)} of wall, ${parallel} at a time)` : ''
   }${
     skipped.length
-      ? ` · skipped (need Chrome's newer headless mode, CHROME is chrome-headless-shell): ${skipped.map(result => result.name).join(', ')}`
+      ? ` · skipped (a Mac's alone, or Chrome's newer headless mode's; each says which): ${skipped.map(result => result.name).join(', ')}`
       : ''
   }${flaky.length ? ` · flaky (passed on the second run): ${flaky.map(result => result.name).join(', ')}` : ''}${
     bad.length ? ` · failed: ${bad.map(result => result.name).join(', ')}` : ''

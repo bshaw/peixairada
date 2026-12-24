@@ -2,8 +2,9 @@
 import { accessSync, constants as fsc, realpathSync, statSync } from 'node:fs';
 import { basename, join } from 'node:path';
 import { homedir } from 'node:os';
+import { IS_LINUX } from '../lib/platform.mjs';
 
-// launchd and the Mac app hand the server almost no PATH, so the CLIs we shell out to are resolved
+// launchd, systemd and the Mac app hand the server almost no PATH, so the CLIs we shell out to are resolved
 // the way the app resolves node: PATH first, then the layouts the installers actually use.
 const BIN_FALLBACKS = {
   claude: [join(homedir(), '.local', 'bin', 'claude'), '/opt/homebrew/bin/claude', '/usr/local/bin/claude'],
@@ -43,7 +44,17 @@ const BIN_FALLBACKS = {
   ],
 };
 
+// …and Homebrew's place on Linux, after its own of each
+if (IS_LINUX) {
+  for (const [name, files] of Object.entries(BIN_FALLBACKS)) {
+    files.push(`/usr/bin/${name}`, `/usr/local/bin/${name}`, `/home/linuxbrew/.linuxbrew/bin/${name}`);
+  }
+}
+
 export const binCache = new Map();
+
+/** What names another program for `name` in the environment: CLAUDE_BIN, XDG_OPEN_BIN. */
+export const binKnob = name => `${name.toUpperCase().replace(/[^A-Z0-9]/g, '_')}_BIN`;
 
 /** `<NAME>_BIN` in the environment (CLAUDE_BIN, GH_BIN) overrides the search. A file that can be run, not just a path
  *  that exists (a directory, a file without the bit: a spawn of it is an 'error' event); and none found is asked again
@@ -66,7 +77,7 @@ export function findBin(name, missingNote, morePath = '') {
   const hit = binCache.get(key);
 
   if (hit && (hit.path || Date.now() - hit.at < BIN_RETRY_MS)) return hit.path;
-  const env = process.env[`${name.toUpperCase()}_BIN`];
+  const env = process.env[binKnob(name)];
 
   const path =
     [
@@ -98,7 +109,7 @@ const isShim = file => {
 /** The program itself, past every shim (2026-12-15): what a loop's round runs for the real gh and git. Asked anew each
  *  time, no cache: a round begins seldom. */
 export function realBin(name, path = process.env.PATH || '') {
-  const env = process.env[`${name.toUpperCase()}_BIN`];
+  const env = process.env[binKnob(name)];
 
   return (
     [

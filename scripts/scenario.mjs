@@ -20,7 +20,7 @@
 // without it, as text. Named either way (2026-12-13), so no scenario rests on the page's own default (on), its one-time
 // move to it (`gpuOn`) taken; a `meta.prefs` of its own wins, and a key set to undefined there is not named at all.
 // `meta.newHeadless` (2026-11-23): Chrome's new headless only — under chrome-headless-shell (lib/cdp.mjs) the scenario is
-// skipped, said so, exit 77: scenarios.mjs's SKIP, neither a pass nor a failure.
+// skipped, said so, exit 77: scenarios.mjs's SKIP, neither a pass nor a failure. `meta.mac`: skipped the same off a Mac.
 // Motion at ten times its pace (2026-12-14): the page's timelines run at MOTION_RATE (Animation.setPlaybackRate, which
 // holds across a reload), so a slide, a fade or a dialog's rise is over in a tenth of its time, and settle() waits that
 // much less. Timers keep the clock, and so does requestAnimationFrame: Chrome hands its callbacks the timeline's time,
@@ -105,6 +105,11 @@ if (meta.tz === false) {
 } else if (meta.tz) process.env.TZ = meta.tz;
 const tz = meta.tz === false ? null : process.env.TZ;
 const name = basename(file, '.mjs');
+
+if (meta.mac && process.platform !== 'darwin') {
+  console.error(`[${name}] SKIPPED: a Mac's alone`);
+  process.exit(77);
+}
 
 if (meta.newHeadless && HEADLESS_SHELL) {
   console.error(`[${name}] SKIPPED: needs Chrome's newer headless mode (CHROME is chrome-headless-shell)`);
