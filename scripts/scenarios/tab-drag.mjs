@@ -27,6 +27,7 @@ export default async function (ctx) {
 
   // pressed on `from`, moved in steps to `to`; the caller looks, then lets go
   const carry = async (from, to) => {
+    await ctx.settle(); // the strip still
     const start = await at(from);
 
     await mouse('mouseMoved', start, 0);
