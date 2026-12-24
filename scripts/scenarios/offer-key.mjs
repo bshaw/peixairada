@@ -216,6 +216,7 @@ export default async function (ctx) {
   await mouse('mouseMoved', last);
   await mouse('mouseReleased', last);
   await ctx.shot('drag');
+  await paint(true); // Claude may have drawn over it meanwhile
   await press();
   out.drag = await taken(4);
   ctx.assert.equal(out.drag.text, QUERY, 'as Claude wrote it, no line of the terminal’s own');
