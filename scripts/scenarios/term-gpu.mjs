@@ -25,6 +25,13 @@ export default async function (ctx) {
   /** A half fitted to its body, its text in the page or not, and how many pixels its canvas draws that are not ground. */
   const look = async (half, what) => {
     await ctx.settle();
+
+    // a renderer swapped has cells of its own, and the refit to them is a timer's
+    await ctx.waitFor(
+      `(({ cols, rows, propose }) => cols === propose.cols && rows === propose.rows)(window.peix.term(${half}))`,
+      { what: `${what}: the grid that fits`, timeout: 5000 },
+    );
+
     const term = await ctx.peix(`term(${half})`);
 
     ctx.assert.deepEqual(
