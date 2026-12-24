@@ -27,6 +27,7 @@ import { canRun, claudeBin, findBin } from '../bins.mjs';
 import { cloneFor, cloneUnder, putBack } from '../folders.mjs';
 import { privateDir } from '../key.mjs';
 import { ptyHelper } from '../pty.mjs';
+import { inScope } from '../linux/scope.mjs';
 import { pidAlive } from '../registry.mjs';
 import { boardConfig, tildePath } from '../setup.mjs';
 import { broadcast, schedulePush } from '../sse.mjs';
@@ -449,13 +450,14 @@ async function startTerm({
   };
 
   const logFile = join(TERMS_DIR, `${id}.log`);
+  const [program, ...holderArgs] = await inScope(id, [process.execPath, HOLDER, TERMS_DIR, id]);
   let child;
 
   try {
     writeFileSync(join(TERMS_DIR, `${id}.json`), JSON.stringify(spec));
     const log = openSync(logFile, 'a');
 
-    child = spawn(process.execPath, [HOLDER, TERMS_DIR, id], {
+    child = spawn(program, holderArgs, {
       cwd,
       env: drawerEnv(),
       detached: true,

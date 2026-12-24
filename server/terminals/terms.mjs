@@ -286,6 +286,7 @@ export const BOARD_ENV = new Set([
     'gsettings',
     'secret-tool',
     'systemd-inhibit',
+    'systemd-run',
     'gnome-session-inhibit',
   ].map(binKnob),
 ]); // findBin's
