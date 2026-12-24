@@ -48,6 +48,8 @@ npm run scenarios  # all; `-- drawer` narrows
 * **Node ≥ 22.13**. Every dependency version is exact. `public/vendor/` is a byte-for-byte copy of files in
   `node_modules` (`check.sh` compares), the editor's (`cm-*`) by the page's import map. Rebuild the app after
   `npm install` or a Node switch: it bundles both.
+* **Linux is in files of its own** (docs/LINUX.md): no Mac path, `ps`, `open` or ⌘ goes past them.
+  → `scripts/linux.sh`, `platform.test.mjs`
 * **CI runs the full suites after a push**: a run here stays targeted.
 * **A session in a drawer** finishes its work, notes and recap, then runs `restart --after 20` last.
 
@@ -60,8 +62,7 @@ npm run scenarios  # all; `-- drawer` narrows
 | `lib/cdp.mjs`, `lib/testserver.mjs` | Harness: Chrome over CDP; a throwaway server |
 | `public/index.html`, `lib/page.mjs` | The page's skeleton; `page.mjs` inlines each part as served |
 | `public/css/`, `public/js/` | The page by concern. The script is one IIFE across its parts, in order |
-| `scripts/{verify,scenario,webkit,perf,shell}.mjs`, `scenarios/` | Chrome, WebKit, cost and real-shell checks |
-| `scripts/fixture.mjs`, `scripts/fakes/` | A `~/.claude` look-alike; a fake for every CLI and service (each head lists its knobs) |
+| `scripts/fixture.mjs`, `scripts/fakes/` | A `~/.claude` look-alike; a fake for every CLI and service |
 
 ## How it reads Claude Code
 
