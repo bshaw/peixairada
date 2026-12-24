@@ -8,7 +8,7 @@ import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, realpathSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { startTestServer, tmpDir, waitFor } from '../lib/testserver.mjs';
+import { ON_MAC, startTestServer, tmpDir, waitFor } from '../lib/testserver.mjs';
 
 const tmp = tmpDir('peix-loops-');
 
@@ -278,7 +278,7 @@ test('the clock: a run due runs; one slept through runs once, late; paused owes 
   assert.equal(holdOf(loop, today, { perDay: null }), null, 'no cap');
 });
 
-test('away: the Mac idle ten minutes or more, as IOKit says it through ioreg', async () => {
+test('away: the Mac idle ten minutes or more, as IOKit says it through ioreg', ON_MAC, async () => {
   const bin = join(tmpDir('peix-ioreg-'), 'ioreg');
 
   writeFileSync(bin, '#!/bin/sh\necho \'  |   "HIDIdleTime" = 900000000000\'\n', { mode: 0o755 });

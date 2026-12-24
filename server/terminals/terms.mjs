@@ -278,6 +278,7 @@ export const BOARD_ENV = new Set([
     'zsh',
     'xdg-open',
     'zenity',
+    'busctl',
   ].map(binKnob),
 ]); // findBin's
 
