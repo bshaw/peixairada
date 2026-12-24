@@ -1066,23 +1066,29 @@ document.addEventListener(
   event => {
     const alone = event.ctrlKey && !event.metaKey && !event.altKey && !event.shiftKey; // ⌃ and nothing else
 
-    if (!alone && (!event.metaKey || (event.ctrlKey && event.shiftKey))) return;
+    const linux = onLinux && !alone ? linuxKey(event) : null;
+
+    if (!alone && !linux && (!event.metaKey || (event.ctrlKey && event.shiftKey))) return;
 
     const mods = alone
       ? 'ctrlonly'
-      : event.ctrlKey
-        ? event.altKey
-          ? 'ctrlalt'
-          : 'ctrlcmd'
-        : event.shiftKey
+      : linux
+        ? linux[0]
+        : event.ctrlKey
           ? event.altKey
-            ? 'shift'
-            : 'cmdshift'
-          : event.altKey
-            ? 'altcmd'
-            : 'cmd';
+            ? 'ctrlalt'
+            : 'ctrlcmd'
+          : event.shiftKey
+            ? event.altKey
+              ? 'shift'
+              : 'cmdshift'
+            : event.altKey
+              ? 'altcmd'
+              : 'cmd';
 
-    if (!KEYMAPS[mods][event.code] || !keyLive(event.code, mods)) return;
+    const code = linux ? linux[1] : event.code;
+
+    if (!KEYMAPS[mods][code] || !keyLive(code, mods)) return;
     if (event.code === 'Enter' && boxKeeps(event.target)) return; // a box's own ⇧⌘⏎: the changes' note sent alone
     event.stopPropagation();
     if (event.repeat && !event.code.startsWith('Arrow')) return event.preventDefault(); // a key held down is one press — the arrows walk on
@@ -1091,7 +1097,7 @@ document.addEventListener(
     // web view hands an unprevented key equivalent on to the Window menu, whose Close asks again and closes the window
     // (closeHalfOrWindow); prevented, it was spent and the window stayed. ⌘F and ⌘G the same (2026-12-21): a page's
     // find in the app, the browser's own in a tab
-    if (runHotkey(event.code, mods) !== false || mods !== 'cmd' || !['KeyW', 'KeyF', 'KeyG'].includes(event.code)) {
+    if (runHotkey(code, mods) !== false || mods !== 'cmd' || !['KeyW', 'KeyF', 'KeyG'].includes(code)) {
       event.preventDefault();
     }
   },
