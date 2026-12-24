@@ -281,6 +281,7 @@ export const BOARD_ENV = new Set([
     'zenity',
     'busctl',
     'gsettings',
+    'secret-tool',
     'systemd-inhibit',
     'gnome-session-inhibit',
   ].map(binKnob),

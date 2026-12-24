@@ -3,6 +3,8 @@ import { readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { homedir } from 'node:os';
 import { execFile } from 'node:child_process';
+import { IS_LINUX, IS_MAC } from '../lib/platform.mjs';
+import { keepSecret, readSecret } from './linux/secret.mjs';
 import { execFileP } from './env.mjs';
 import { prEvery } from './prs/status.mjs';
 import { jiraSite, setup } from './setup.mjs';
@@ -233,7 +235,12 @@ async function jiraKept() {
     } catch {
       // no file there yet: no token, as with none in the keychain
     }
-  } else if (process.platform === 'darwin' && email) {
+  } else if (IS_LINUX && email) {
+    const kept = await readSecret(JIRA_ITEM, email);
+
+    token = kept.secret;
+    if (kept.why) why = `the keyring did not answer: ${kept.why.split('\n')[0]}`;
+  } else if (IS_MAC && email) {
     try {
       token =
         (
@@ -265,7 +272,8 @@ export async function saveJiraToken(token) {
   if (process.env.JIRA_TOKEN_FILE) {
     if (token) writeFileSync(process.env.JIRA_TOKEN_FILE, token, { mode: 0o600 });
     else rmSync(process.env.JIRA_TOKEN_FILE, { force: true });
-  } else {
+  } else if (IS_LINUX) await keepSecret(JIRA_ITEM, email, token);
+  else {
     const quote = text => `"${text.replace(/[\\"]/g, '\\$&')}"`;
 
     const cmd = token
