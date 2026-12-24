@@ -48,7 +48,7 @@ npm run scenarios  # all; `-- drawer` narrows
 * **Node ≥ 22.13**. Every dependency version is exact. `public/vendor/` is a byte-for-byte copy of files in
   `node_modules` (`check.sh` compares), the editor's (`cm-*`) by the page's import map. Rebuild the app after
   `npm install` or a Node switch: it bundles both.
-* **Linux is in files of its own** (docs/LINUX.md): no Mac path, `ps`, `open` or ⌘ goes past them.
+* **Linux is in files of its own** (docs/LINUX.md, `linux/app/`): no Mac path, `ps` or ⌘ goes past them.
   → `scripts/linux.sh`, `platform.test.mjs`
 * **CI runs the full suites after a push**: a run here stays targeted.
 * **A session in a drawer** finishes its work, notes and recap, then runs `restart --after 20` last.
