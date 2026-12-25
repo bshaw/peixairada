@@ -52,6 +52,9 @@ browser used beside it. It adds:
   there, and *Quit* is in its menu and the window's (Ctrl+Shift+Q); without one, closing quits. GNOME shows a tray only with an
   extension, *AppIndicator and KStatusNotifierItem Support*: Ubuntu has it on, Fedora in its packages.
 - **Answering from a notification**: *Yes*, *Done* and *In an hour*.
+- **Starting at login**, if you tick it in the window's menu: it begins in the tray, or shows itself where there is none.
+  It is an entry in `~/.config/autostart`, which `scripts/service.sh uninstall` takes away. The board is a service, and
+  starts at login either way.
 
 Only the board's own page can ask anything of the window, and only at its own address: a page beside a chat cannot. The
 window loads the board once the server has proved it holds the key.
@@ -133,4 +136,4 @@ change: it opens on your desktop, on your own board.
 
 ## Open
 
-- The window has been tried on GNOME alone. It does not start at login.
+- The window has been tried on GNOME alone.
