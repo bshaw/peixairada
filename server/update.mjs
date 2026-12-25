@@ -23,6 +23,7 @@ import { CHANGELOG, notesBetween, verCmp } from '../lib/changelog.mjs';
 import { RANGE_FILE, rangeOf } from '../lib/plugin-range.mjs';
 import { versionFrom } from '../lib/version.mjs';
 import { IS_LINUX } from '../lib/platform.mjs';
+import { dressLauncher } from './linux/launcher.mjs';
 import { givePty, keepPty } from './linux/pty-build.mjs';
 import { execFileP, PKG, ROOT, STATE_FILE } from './env.mjs';
 import { canRun, findBin } from './bins.mjs';
@@ -984,6 +985,7 @@ const appWears = () => (existsSync(APP_DIR) ? appStamp('PeixIcon', '[a-z]+') || 
 export function wearIcon() {
   const worn = appWears();
 
+  if (IS_LINUX && worn === null) return dressLauncher();
   if (!buildBin || upd.building || worn === null || worn === boardConfig().icon) return;
   startBuild('icon');
   sayUpdate();
