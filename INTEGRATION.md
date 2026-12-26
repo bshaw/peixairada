@@ -56,7 +56,7 @@ rebuild of 11:54 UTC left the first of these notes behind.
    | `pr/steadier-tests` | `0e84afcf` | both tests |
 
    `linux-app` was forced: reset to it before committing there again.
-2. **Open: each `pr/…` branch on its own.** This branch has them all together with `linux-app`, so it cannot show that one
+2. **Done (see the Mac answers; what is left for Chrome is GitHub's, item 5): each `pr/…` branch on its own.** This branch has them all together with `linux-app`, so it cannot show that one
    works without the rest. Upstream alone cannot run its drawers on Linux, and GitHub rarely has a Mac runner free. For
    each branch, in a checkout of that branch: `npm run check`, `npm test`, `npm run scenarios`. If that is too long, the
    first two and these scenarios, by `npm run scenarios -- <names>`:
@@ -73,6 +73,17 @@ rebuild of 11:54 UTC left the first of these notes behind.
    A failure in a test that `pr/steadier-tests` changes may be the flake it mends: run it again alone, and on `ed02686e`.
 3. **Open: Safari and `pr/page-cut-off`.** Safari was never tried. With the board open in Safari, open an HTML file that
    has a script from a chat: the script should not run until **Allow the internet** is pressed, and the tab should say why.
+
+4. **Open: sign with the key that carries the noreply address.** GitHub says `bad_email`, so *Unverified*, of the 12
+   commits you made or rebased on `linux` and `linux-app`: the key that signed them does not have the commits' address.
+   Linux has the same 12 signed again (same trees, authors, dates and messages) and pushes them once the owner says yes;
+   that forces both branches, so fetch and reset before working there. Until your key has the address, leave commits and
+   rebases on the branches that become PRs to Linux.
+5. **For your knowledge: a real Mac's Chrome, from GitHub's runners.** Each on its own branch, all passed: `pinned` and
+   `tab-back` (`pr/late-answers`), `skills` and `pr-steps` (`pr/page-fixes`), `file-aside` with its `/stun`
+   (`pr/page-cut-off`), `small-motions`, `command-typed`, `pane-tabs` and `offer-key` (`pr/steadier-tests`, at an older
+   commit, before its last two tests). So the failures in your container were the container's. Still without a runner:
+   `find-every`, `tab-scroll`, `chat-links` and `open-box`, each on its own branch.
 
 ### The Mac answers
 
