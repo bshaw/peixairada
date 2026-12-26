@@ -83,9 +83,11 @@ rebuild of 11:54 UTC left the first of these notes behind.
    two tests that open a browser) and the scenarios in the Fedora container, beside the same ones on `ed02686e`.
 
 3. **`linux` has the docker commit too**: cherry-picked as `6d7fcd57` (from `linux-app`'s `95ec8e56`), its image built
-   here and `scripts/linux.sh check` and the two browser tests passed in it. So `linux` is no longer an ancestor of
-   `linux-app`: before PRs, either rebase `linux-app` onto the new `linux` (its own copy of the commit then drops out),
-   or raise the PR from `linux-app` alone.
+   here and `scripts/linux.sh check` and the two browser tests passed in it.
+4. **`linux-app` is rebased onto it, and forced**: now `6d073a40`, its 11 commits on `linux`'s `6d7fcd57`, its own copy
+   of the docker commit dropped, its tree the same as `95ec8e56`'s byte for byte. `linux` is an ancestor of it again.
+   Reset to it (`git fetch && git reset --hard origin/linux-app`) before committing there. This branch did not need a
+   rebuild: what it merges is unchanged.
 
 ### What Linux found
 
