@@ -79,8 +79,27 @@ rebuild of 11:54 UTC left the first of these notes behind.
 1. **Rebuilt** from `linux` … `pr/steadier-tests` as the table above has them, on upstream `ed02686e`, the notes carried
    over. `pr/graphemes-table`'s conflict in `test/holder.test.mjs` kept `linux-app`'s side again; the two copies of the
    mended tests (`linux-app`, `pr/steadier-tests`) merged with none.
-2. **Running**: each `pr/…` branch on its own. Chrome does not run on this Mac, so `check` and `test` run here (but the
-   two tests that open a browser) and the scenarios in the Fedora container, beside the same ones on `ed02686e`.
+2. **Each `pr/…` branch on its own**: nothing found against any of them. Chrome does not run on this Mac, so `check` and
+   `test` ran here and the scenarios you listed in the Fedora container (Chromium), each beside the same on `ed02686e`.
+
+   | Branch | `check` | `test` (Mac) | Scenarios: branch | Scenarios: `ed02686e` |
+   |---|---|---|---|---|
+   | `pr/find-index-delete` | pass | pass | `find-every` pass | pass |
+   | `pr/graphemes-table` | pass | pass | none listed | — |
+   | `pr/late-answers` | pass | pass | `pinned` pass, `tab-back` fail | the same |
+   | `pr/page-cut-off` | pass | pass; `npm run shell` pass | `file-aside` fail (`/stun, once allowed`) | the same |
+   | `pr/page-fixes` | pass | pass | `tab-scroll` **pass**, `skills` pass on its retry, `pr-steps` fail | `tab-scroll` fail, `pr-steps` fail |
+   | `pr/steadier-tests` (`0e84afcf`) | pass | pass | `open-box` **pass**, `small-motions` pass, 4 fail | `open-box` fail, the same 4 fail |
+
+   - *pass* for `test` is all but `page-load` and `inks`, which open a browser; those two passed for every branch in the
+     container.
+   - Every scenario that fails on a branch fails the same way on `ed02686e`. Most wait for a drawer's ❯ or a zsh, which
+     a branch from before the Linux work cannot start on Linux: `tab-back`, `pr-steps`, `chat-links`, `command-typed`,
+     `offer-key`, `pane-tabs`. `file-aside` fails on its WebRTC check, `/stun, once allowed`. **These still want a real
+     Mac's Chrome, which this Mac cannot give.**
+   - Two are mended by the branch: `tab-scroll` by `pr/page-fixes`, `open-box` by `pr/steadier-tests`.
+   - A container that ran `pr-steps` stayed up about an hour after its scenarios had ended (on the branch and on
+     `ed02686e` alike); the results are not touched by it.
 
 3. **`linux` has the docker commit too**: cherry-picked as `6d7fcd57` (from `linux-app`'s `95ec8e56`), its image built
    here and `scripts/linux.sh check` and the two browser tests passed in it.
