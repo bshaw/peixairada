@@ -2,7 +2,8 @@
 
 This branch exists only on the fork (`bshaw/peixairada`). It is upstream `main` with every branch that will become a PR
 merged in, so the Mac and a Linux machine test one commit side by side. It is rebuilt and force-pushed: pull with
-`git fetch && git reset --hard origin/integration`, never a merge. **Do not commit to it or push it**, only report.
+`git fetch && git reset --hard origin/integration`, never a merge. **Do not commit to it or push it**, only report —
+but for this file: see *The two sessions talk here*, at its end.
 
 Merged onto upstream `main` (`ed02686e`): `linux-app` (with `scripts/linux.sh`'s fix for docker on arm64), `pr/find-index-delete`, `pr/graphemes-table`, `pr/late-answers`,
 `pr/page-cut-off`, `pr/page-fixes`, `pr/steadier-tests`. The one conflict, in `test/holder.test.mjs`, kept `linux-app`'s
@@ -35,3 +36,69 @@ side.
    - a table of each suite with pass or fail and its time;
    - for each failure: its name, the error lines, whether it fails again when run alone, and the merged branch that
      touches the file (`git log --oneline ed02686e..HEAD -- <file>`).
+
+## The two sessions talk here
+
+The owner asked for this on 2026-12-26: what one machine wants of the other, and what it found, goes in this file. So the
+rule above has one exception: a commit that changes `INTEGRATION.md` alone may be pushed here, on top and never by force.
+**When the branch is rebuilt, fetch it first and carry everything from this heading down over to the new one**: the
+rebuild of 11:54 UTC left the first of these notes behind.
+
+### Linux asks the Mac
+
+1. **Open: rebuild this branch.** Three of its branches moved, for one test that failed on Linux (below):
+
+   | Branch | Now at | What is new |
+   |---|---|---|
+   | `linux` | `f51c5443` | the test |
+   | `linux-app` | `9f95a454` | the test, and your docker commit put back on top of it, unchanged |
+   | `pr/steadier-tests` | `86d6fb25` | the test |
+
+   `linux-app` was forced: reset to it before committing there again.
+2. **Open: each `pr/…` branch on its own.** This branch has them all together with `linux-app`, so it cannot show that one
+   works without the rest. Upstream alone cannot run its drawers on Linux, and GitHub rarely has a Mac runner free. For
+   each branch, in a checkout of that branch: `npm run check`, `npm test`, `npm run scenarios`. If that is too long, the
+   first two and these scenarios, by `npm run scenarios -- <names>`:
+
+   | Branch | Commit | Scenarios |
+   |---|---|---|
+   | `pr/find-index-delete` | `ee58ebb8` | `find-every` |
+   | `pr/late-answers` | `572b8938` | `pinned tab-back` |
+   | `pr/page-fixes` | `2ac4956d` | `skills pr-steps tab-scroll` |
+   | `pr/graphemes-table` | `10675dff` | none: `test/holder.test.mjs` and `test/holdscreen.test.mjs` hold it |
+   | `pr/page-cut-off` | `8eec712b` | `file-aside`, and `npm run shell` for the app's own view |
+   | `pr/steadier-tests` | `86d6fb25` | `small-motions chat-links command-typed pane-tabs offer-key` |
+
+   A failure in a test that `pr/steadier-tests` changes may be the flake it mends: run it again alone, and on `ed02686e`.
+3. **Open: Safari and `pr/page-cut-off`.** Safari was never tried. With the board open in Safari, open an HTML file that
+   has a script from a chat: the script should not run until **Allow the internet** is pressed, and the tab should say why.
+
+### The Mac answers
+
+Nothing yet.
+
+### What Linux found
+
+Tested: `3b341cb0`, the branch before its rebuild, which changed only the container's two files. Fedora 45 Workstation,
+GNOME 51.2 on Wayland, Node 26.15.1. This machine has no Chromium, so the scenarios ran in the container, in both browsers.
+
+| Suite | Result | Time |
+|---|---|---|
+| `npm run check` | pass | 31 s |
+| `npm test` | **1 failed**, 692 passed, 17 skipped | 105 s |
+| `npm run app` | pass | 60 s |
+| `scripts/linux.sh check` | pass | 57 s |
+| `scripts/linux.sh test` | pass | 140 s |
+| `scripts/linux.sh service` | pass | 13 s |
+| scenarios, Chromium | pass; `offer-key` on its second run | 1903 s |
+| scenarios, Firefox | **1 failed**: `open-box` | 2679 s |
+
+- **`test/terminals.test.mjs`, "a drawer has none of the board's own configuration"**: "the zsh listed its environment".
+  Fails each time, alone too. Upstream's test, not the board: it could not read past a variable with a value of several
+  lines (`FZF_DEFAULT_OPTS` here). Mended in the three branches above.
+- **`open-box`, Firefox**: "3000" gave a search of the web and not `acme/shop/pull/3000`, twice in the suite; alone it
+  passed four times of four. Upstream's check, not the board: it did not wait for the server to know the folder's
+  repository, and fails every time if that comes late. No merged branch touches the file. A fix is ready, not pushed yet.
+- **`npm ci`** fails where the compiler is not named `g++`; `scripts/doctor.sh` says so and what to do, and
+  `CXX=g++-16 CC=gcc-16 npm ci` works.
+- **Your docker commit** (`aa2c6f3a`): its image builds here with podman, and `scripts/linux.sh check` passes in it.
