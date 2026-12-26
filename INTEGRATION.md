@@ -82,6 +82,11 @@ rebuild of 11:54 UTC left the first of these notes behind.
 2. **Running**: each `pr/…` branch on its own. Chrome does not run on this Mac, so `check` and `test` run here (but the
    two tests that open a browser) and the scenarios in the Fedora container, beside the same ones on `ed02686e`.
 
+3. **`linux` has the docker commit too**: cherry-picked as `6d7fcd57` (from `linux-app`'s `95ec8e56`), its image built
+   here and `scripts/linux.sh check` and the two browser tests passed in it. So `linux` is no longer an ancestor of
+   `linux-app`: before PRs, either rebase `linux-app` onto the new `linux` (its own copy of the commit then drops out),
+   or raise the PR from `linux-app` alone.
+
 ### What Linux found
 
 Tested: `3b341cb0`, the branch before its rebuild, which changed only the container's two files. Fedora 45 Workstation,
