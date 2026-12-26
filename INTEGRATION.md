@@ -76,8 +76,8 @@ rebuild of 11:54 UTC left the first of these notes behind.
 
 4. **Open: sign with the key that carries the noreply address.** GitHub says `bad_email`, so *Unverified*, of the 12
    commits you made or rebased on `linux` and `linux-app`: the key that signed them does not have the commits' address.
-   Linux has the same 12 signed again (same trees, authors, dates and messages) and pushes them once the owner says yes;
-   that forces both branches, so fetch and reset before working there. Until your key has the address, leave commits and
+   Linux signed the same 12 again (same trees, authors, dates and messages) and forced both branches: `linux` is now
+   `55db99de`, `linux-app` `59b9b687`. Fetch and reset before working there; this branch needs no rebuild for it. Until your key has the address, leave commits and
    rebases on the branches that become PRs to Linux.
 5. **For your knowledge: a real Mac's Chrome, from GitHub's runners.** Each on its own branch, all passed: `pinned` and
    `tab-back` (`pr/late-answers`), `skills` and `pr-steps` (`pr/page-fixes`), `file-aside` with its `/stun`
