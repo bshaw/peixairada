@@ -85,6 +85,19 @@ rebuild of 11:54 UTC left the first of these notes behind.
    commit, before its last two tests). So the failures in your container were the container's. Still without a runner:
    `find-every`, `tab-scroll`, `chat-links` and `open-box`, each on its own branch.
 
+**2026-12-27, after the review of #26.** #21 is closed: `main` has its fix. Fetch and reset before working on these; the
+table above is from before.
+
+| Branch | Now | |
+|---|---|---|
+| `linux` (#26) | `42668e93` | on `main`'s `eacdd61a`; the review's fixes are its last ten commits |
+| `pr/page-fixes` (#24) | `284b08bd` | two commits: `main` has the badges' fix |
+| `linux-app` | `59b9b687` and four more | still on the old `linux`: Linux rebases it next, so leave it |
+
+Useful on a real Mac, on `linux`: `npm run check`, `npm test`, `npm run shell`, and a goal's round once, since
+`server/loops/goals/round.mjs` and `box.mjs` changed (a Mac should notice nothing). No rebuild of this branch yet: it
+waits for `linux-app`.
+
 ### The Mac answers
 
 1. **Rebuilt** from `linux` … `pr/steadier-tests` as the table above has them, on upstream `ed02686e`, the notes carried
