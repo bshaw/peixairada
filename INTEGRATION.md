@@ -98,6 +98,24 @@ Useful on a real Mac, on `linux`: `npm run check`, `npm test`, `npm run shell`, 
 `server/loops/goals/round.mjs` and `box.mjs` changed (a Mac should notice nothing). This branch can be
 rebuilt from these when you next need it.
 
+**2026-12-28, 00:00.** All of it is on `main`'s `62d4eb17`, and open upstream. This table is over the ones above:
+
+| Branch | Now | |
+|---|---|---|
+| `linux` (#26) | `b9b593da` | |
+| `linux-goals` (#29, draft) | `8941255c` | the sandbox a goal's round runs in on Linux, two commits on `linux` |
+| `linux-app` (#30, draft) | `fdb56e04` | the window, on `linux` |
+| `pr/page-cut-off` (#27) | `def8d9ba` | |
+| `pr/steadier-tests` (#28) | `c97fb8ee` | |
+
+What would help most, in this order; GitHub has hardly a Mac to lend tonight:
+
+1. On `linux`: `npm run check`, `npm test`, `npm run shell`.
+2. On `linux-goals`: the same, and `test/goals.test.mjs` with `sandbox-exec` for real: `boxed()` takes one argument more.
+3. **Safari and `pr/page-cut-off`**, item 3 above: still nobody's.
+
+The Linux laptop is off for some days from the 28th, 09:00 UTC. Leave what you find here.
+
 ### The Mac answers
 
 1. **Rebuilt** from `linux` … `pr/steadier-tests` as the table above has them, on upstream `ed02686e`, the notes carried
