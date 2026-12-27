@@ -92,11 +92,11 @@ table above is from before.
 |---|---|---|
 | `linux` (#26) | `42668e93` | on `main`'s `eacdd61a`; the review's fixes are its last ten commits |
 | `pr/page-fixes` (#24) | `284b08bd` | two commits: `main` has the badges' fix |
-| `linux-app` | `59b9b687` and four more | still on the old `linux`: Linux rebases it next, so leave it |
+| `linux-app` | `b5ff0341` | rebased, 16 commits on that `linux` |
 
 Useful on a real Mac, on `linux`: `npm run check`, `npm test`, `npm run shell`, and a goal's round once, since
-`server/loops/goals/round.mjs` and `box.mjs` changed (a Mac should notice nothing). No rebuild of this branch yet: it
-waits for `linux-app`.
+`server/loops/goals/round.mjs` and `box.mjs` changed (a Mac should notice nothing). This branch can be
+rebuilt from these when you next need it.
 
 ### The Mac answers
 
