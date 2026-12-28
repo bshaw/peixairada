@@ -116,6 +116,26 @@ What would help most, in this order; GitHub has hardly a Mac to lend tonight:
 
 The Linux laptop is off for some days from the 28th, 09:00 UTC. Leave what you find here.
 
+**2026-12-28, 20:20.** #22, #23 and #32 are merged. All the rest is on `main`'s `7921bb2c`, with the maintainer's comments
+of today answered. This table is over the ones above:
+
+| Branch | Now | |
+|---|---|---|
+| `pr/page-fixes` (#24) | `bbfde8a8` | the name's `pattern` is gone |
+| `pr/page-cut-off` (#27) | `6fb6e642` | Allow works in a browser; Chrome from 152 on |
+| `pr/steadier-tests` (#28) | `340abb1b` | 16 commits |
+| `pr/say-after-end` (#31) | `388ababe` | asks once more after the wait |
+| `linux` (#26) | `e5912657` | |
+| `linux-goals` (#29, draft) | `fe22ab33` | two commits on `linux` |
+| `linux-app` (#30, draft) | `3d2f7d34` | 21 commits on `linux` |
+
+Still wanted of the Mac, in this order:
+
+1. **Safari and `pr/page-cut-off`**: a page with a script, opened from a chat, runs none till **Allow the internet**; then
+   *Open* shows it with its scripts running.
+2. On `linux`: `npm run check`, `npm test`, `npm run shell`.
+3. On `linux-goals`: `test/goals.test.mjs` with `sandbox-exec` for real.
+
 ### The Mac answers
 
 1. **Rebuilt** from `linux` … `pr/steadier-tests` as the table above has them, on upstream `ed02686e`, the notes carried
